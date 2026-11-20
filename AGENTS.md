@@ -1,6 +1,6 @@
 # AGENTS.md -- rw-respawn-chest
 
-Rising World server plugin (Unity API **0.9.3**): an admin looks at a placed chest and saves its contents as a template. After loot is taken, `next_refill` is set; a global 1s tick (only while something is pending) RESETs due chests.
+Rising World server plugin (Unity API **0.9.3.2**): an admin looks at a placed chest and saves its contents as a template. After loot is taken, `next_refill` is set; a global 1s tick (only while something is pending) RESETs due chests.
 
 Chat with the user in German. Code, identifiers, and commits in English. ASCII punctuation in files (`--`, `...`, `->`); German umlauts in prose are fine.
 
@@ -48,7 +48,7 @@ Admin commands reply only to the executing admin. Auto-RESET is silent (no chat)
 | `/refill-now`            | Immediate RESET to template, clear pending                                                                |
 | `/refill-remove`         | Remove from DB + RAM                                                                                      |
 | `/refill-info`           | Interval, pending yes/no (+ remaining), short template summary                                            |
-| `/refill-list`           | Active registered chests, nearest first (pos, interval, pending remaining, distance)                      |
+| `/refill-list`           | Active registered chests, nearest last (pos, interval, pending remaining, distance)                       |
 
 Focus: `Player.getObjectElementInLineOfSight(5f, callback)`. Commands are LoS-only; a missing chest cannot be targeted.
 
@@ -167,9 +167,9 @@ Chunk/object fields (`object_id`, chunk, world pos, `object_type`) stay in the D
 
 ## Build / Setup
 
-- Java **20** (`pom.xml` source/target) -- RW Unity API runs on JDK 20. JAR name `RespawnChest`. Deploy: `plugins/RespawnChest/RespawnChest.jar`.
+- Java **25** (`pom.xml` source/target) -- RW Unity API runs on JDK 25. JAR name `RespawnChest`. Deploy: `plugins/RespawnChest/RespawnChest.jar`.
 - `plugin.yml` must live in the JAR as `resources/plugin.yml` (`src/main/resources/resources/plugin.yml`), or RW will not load the plugin.
-- Dependency: `net.rising-world:plugin-api:0.9.3` (`provided`). Install once into local `.m2` via workspace bootstrap (not on every Maven run).
+- Dependency: `net.rising-world:plugin-api:0.9.3.2` (`provided`). Install once into local `.m2` via workspace bootstrap (not on every Maven run).
 - After an RW update, bump `<rw.plugin.api.version>` / `api:` and refresh `.m2` from the workspace root:
 
 ```powershell
@@ -187,7 +187,7 @@ PowerShell: always quote `-D...` args.
 
 ## Agent notes
 
-- Read Javadoc 0.9.3 before API calls.
+- Read Javadoc 0.9.3.2 before API calls.
 - Storage id == object id for chests still requires null and identity checks before RESET.
 - No per-chest timers. No REFILL mode. Drop on missing storage (after ready) and on identity mismatch.
 - Auto-RESET stays silent. Commands only for server admins.

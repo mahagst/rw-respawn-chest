@@ -292,7 +292,8 @@ final class RefillService {
 		}
 		if (pos != null) {
 			rows.sort(Comparator.comparingDouble(
-					c -> pos.distanceSquared(c.worldX(), c.worldY(), c.worldZ())));
+					(RefillChest c) -> pos.distanceSquared(c.worldX(), c.worldY(), c.worldZ()))
+					.reversed());
 		}
 		long now = worldNow();
 		StringBuilder out = new StringBuilder("<color=#aaaaaa>Refill chests (")
