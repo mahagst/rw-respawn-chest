@@ -3,6 +3,10 @@ All notable changes to RespawnChest are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/);  
 versioning follows [SemVer](https://semver.org/).
 
+## [2.0.2] - 2026-12-16
+### Changed
+- Target Plugin API raised to **0.9.4.5**.
+
 ## [2.0.1] - 2026-12-16
 ### Changed
 - Target Plugin API raised to **0.9.4**.
@@ -60,7 +64,8 @@ versioning follows [SemVer](https://semver.org/).
 - RAM set of registered storage IDs on the loot hot path; SQLite only when arming pending.
 - MIT license.
 
-[2.0.1]: https://github.com/mahagst/rw-respawn-chest/compare/v2.0.0...HEAD
+[2.0.2]: https://github.com/mahagst/rw-respawn-chest/compare/v2.0.1...HEAD
+[2.0.1]: https://github.com/mahagst/rw-respawn-chest/compare/v2.0.0...v2.0.1
 [2.0.0]: https://github.com/mahagst/rw-respawn-chest/compare/v1.3.0...v2.0.0
 [1.3.0]: https://github.com/mahagst/rw-respawn-chest/compare/v1.2.6...v1.3.0
 [1.2.6]: https://github.com/mahagst/rw-respawn-chest/compare/v1.2.5...v1.2.6

@@ -3,10 +3,10 @@ Server-side Rising World plugin: register a placed chest as a quiet loot
 respawn point. After players loot it, a pending due time starts and contents  
 reset to your saved template. Players install nothing.
 
-| Item    | Value                             |
-| ------- | --------------------------------- |
-| API     | Rising World Plugin API **0.9.4** |
-| License | MIT -- [LICENSE](LICENSE)         |
+| Item    | Value                               |
+| ------- | ----------------------------------- |
+| API     | Rising World Plugin API **0.9.4.5** |
+| License | MIT -- [LICENSE](LICENSE)           |
 
 ## How it works
 1. Place a chest and put the desired loot inside.

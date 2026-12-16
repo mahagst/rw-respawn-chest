@@ -1,5 +1,5 @@
 # rw-respawn-chest - loot chest refill
-Rising World server plugin (Unity API **0.9.4**): admin looks at a chest, saves  
+Rising World server plugin (Unity API **0.9.4.5**): admin looks at a chest, saves  
 contents as template. After loot, `next_refill` is set; a global 1 s tick (only  
 while pending) RESETs due chests.
 
@@ -143,7 +143,7 @@ Chunk/object fields are list/register metadata only -- not runtime identity.
 ## Build
 Java **25**. JAR `RespawnChest` -> `plugins/RespawnChest/`.  
 `plugin.yml` at `resources/plugin.yml` in the JAR.  
-`plugin-api:0.9.4` provided; bootstrap once into `.m2`.
+`plugin-api:0.9.4.5` provided; bootstrap once into `.m2`.
 
 ```powershell
 .\_tools\bootstrap-libs.ps1 -P rw-respawn-chest
